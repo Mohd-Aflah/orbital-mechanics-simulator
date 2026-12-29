@@ -4,7 +4,7 @@ A 3D solar system that shows where the planets really are on any date from 1800 
 
 ![Orbital Mechanics Simulator screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/orbital-mechanics-simulator/
+**Live demo:** https://orbits.aflah.xyz/
 
 ## Features
 
