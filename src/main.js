@@ -1,6 +1,7 @@
 // Orbital Mechanics Simulator. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/OrbitControls.js';
+import { placeNames } from './labels.js';
 import { PLANETS, planetState, pointOnOrbit, elementsAt, periodDays, hohmann, nextWindow } from './kepler.js';
 const $ = (id) => document.getElementById(id),
   LIMIT = [Date.UTC(1800, 0, 1), Date.UTC(2050, 11, 31)];
@@ -48,7 +49,8 @@ const bodies = PLANETS.map((p) => {
   const tag = document.createElement('span');
   tag.textContent = p.name;
   $('names').append(tag);
-  return { p, mesh, line, tag };
+  tag.className = 'on'; // measured in bold, the widest it gets
+  return { p, mesh, line, tag, w: tag.offsetWidth, h: tag.offsetHeight, spot: 0 };
 });
 const transfer = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#c4502e' })),
   craft = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1, 16), new THREE.MeshBasicMaterial({ color: '#c4502e' }));
@@ -160,11 +162,19 @@ let down = null;
 renderer.domElement.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
 renderer.domElement.addEventListener('pointerup', (e) => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
-  const near = bodies
-    .map((b) => ({ b, d: Math.hypot(b.sx - e.clientX, b.sy - e.clientY) }))
-    .sort((a, b) => a.d - b.d)[0];
+  const near = bodies.map((b) => ({ b, d: Math.hypot(b.x - e.clientX, b.y - e.clientY) })).sort((a, b) => a.d - b.d)[0];
   if (near.d < 32) selected = near.b.p;
 });
+// Where a ball of this size is drawn, in pixels
+function onScreen(at, size) {
+  const v = at.clone().project(camera);
+  return {
+    x: ((v.x + 1) / 2) * innerWidth,
+    y: ((1 - v.y) / 2) * innerHeight,
+    z: v.z,
+    r: (size * innerHeight) / 2 / Math.tan((camera.fov * Math.PI) / 360) / camera.position.distanceTo(at),
+  };
+}
 function resize() {
   const w = innerWidth,
     h = innerHeight,
@@ -198,13 +208,26 @@ renderer.setAnimationLoop((now) => {
     const s = planetState(b.p, d);
     b.s = s;
     b.mesh.position.copy(place(s.pos));
-    const v = b.mesh.position.clone().project(camera);
-    b.sx = ((v.x + 1) / 2) * innerWidth;
-    b.sy = ((1 - v.y) / 2) * innerHeight;
-    b.tag.style.transform = `translate(${b.sx + 12}px,${b.sy - 22}px)`;
+    Object.assign(b, onScreen(b.mesh.position, b.p.size * 0.6 * (b.p.name === 'Saturn' ? 2 : 1)));
     b.tag.className = b.p === selected ? 'on' : '';
-    b.tag.hidden = v.z > 1;
+    b.tag.hidden = b.z > 1;
   }
+  const shown = bodies.filter((b) => !b.tag.hidden).sort((a, b) => (b.p === selected) - (a.p === selected)),
+    head = document.querySelector('header').getBoundingClientRect(),
+    sun = onScreen(new THREE.Vector3(), 1.5);
+  placeNames(
+    shown.map((b) => ({ x: b.x, y: b.y, r: b.r, w: b.w, h: b.h, spot: b.spot })),
+    [
+      { x: head.x, y: head.y, w: head.width, h: head.height },
+      { x: sun.x - sun.r, y: sun.y - sun.r, w: 2 * sun.r, h: 2 * sun.r },
+      { x: -1e4, y: -1e4, w: 3e4, h: 1e4 }, // above the screen
+      { x: -1e4, y: 0, w: 1e4, h: 1e4 }, // left of it
+      { x: innerWidth, y: 0, w: 1e4, h: 1e4 }, // right of it
+    ],
+  ).forEach((n, i) => {
+    shown[i].spot = n.spot;
+    shown[i].tag.style.transform = `translate(${n.x}px,${n.y}px)`;
+  });
   const f = path ? (time - launch) / 864e5 / path.h.days : -1;
   craft.visible = f >= 0 && f <= 1;
   if (craft.visible) {
