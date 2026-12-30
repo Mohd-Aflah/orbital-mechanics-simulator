@@ -1,0 +1,336 @@
+{
+ "mars": [
+  {
+   "leave": "2026-11-02",
+   "arrive": "2027-09-08",
+   "days": 310,
+   "c3": 9.29,
+   "arrivalSpeed": 2.568,
+   "leavingBurn": 3.617,
+   "arrivingBurn": 2.052,
+   "total": 5.67
+  },
+  {
+   "leave": "2028-11-26",
+   "arrive": "2029-09-22",
+   "days": 300,
+   "c3": 9.08,
+   "arrivalSpeed": 2.979,
+   "leavingBurn": 3.608,
+   "arrivingBurn": 2.257,
+   "total": 5.865
+  },
+  {
+   "leave": "2030-12-26",
+   "arrive": "2031-10-02",
+   "days": 280,
+   "c3": 10.84,
+   "arrivalSpeed": 3.486,
+   "leavingBurn": 3.685,
+   "arrivingBurn": 2.54,
+   "total": 6.225
+  },
+  {
+   "leave": "2033-04-19",
+   "arrive": "2033-11-05",
+   "days": 200,
+   "c3": 9.19,
+   "arrivalSpeed": 3.312,
+   "leavingBurn": 3.613,
+   "arrivingBurn": 2.439,
+   "total": 6.052
+  },
+  {
+   "leave": "2035-06-28",
+   "arrive": "2036-01-14",
+   "days": 200,
+   "c3": 10.37,
+   "arrivalSpeed": 2.633,
+   "leavingBurn": 3.665,
+   "arrivingBurn": 2.083,
+   "total": 5.748
+  },
+  {
+   "leave": "2037-08-16",
+   "arrive": "2038-08-01",
+   "days": 350,
+   "c3": 16.8,
+   "arrivalSpeed": 2.763,
+   "leavingBurn": 3.944,
+   "arrivingBurn": 2.146,
+   "total": 6.09
+  },
+  {
+   "leave": "2039-09-20",
+   "arrive": "2040-08-25",
+   "days": 340,
+   "c3": 12.65,
+   "arrivalSpeed": 2.476,
+   "leavingBurn": 3.765,
+   "arrivingBurn": 2.009,
+   "total": 5.774
+  },
+  {
+   "leave": "2041-10-19",
+   "arrive": "2042-09-04",
+   "days": 320,
+   "c3": 9.83,
+   "arrivalSpeed": 2.485,
+   "leavingBurn": 3.641,
+   "arrivingBurn": 2.014,
+   "total": 5.654
+  },
+  {
+   "leave": "2043-11-13",
+   "arrive": "2044-09-18",
+   "days": 310,
+   "c3": 9.03,
+   "arrivalSpeed": 2.8,
+   "leavingBurn": 3.606,
+   "arrivingBurn": 2.165,
+   "total": 5.771
+  },
+  {
+   "leave": "2045-12-12",
+   "arrive": "2046-09-28",
+   "days": 290,
+   "c3": 9.87,
+   "arrivalSpeed": 3.279,
+   "leavingBurn": 3.643,
+   "arrivingBurn": 2.42,
+   "total": 6.063
+  },
+  {
+   "leave": "2048-03-26",
+   "arrive": "2048-10-12",
+   "days": 200,
+   "c3": 11.52,
+   "arrivalSpeed": 3.601,
+   "leavingBurn": 3.715,
+   "arrivingBurn": 2.608,
+   "total": 6.323
+  }
+ ],
+ "planets": [
+  {
+   "planet": "Mercury",
+   "leave": "2027-04-22",
+   "arrive": "2027-07-16",
+   "days": 85,
+   "c3": 94.54,
+   "arrivalSpeed": 9.46,
+   "leavingBurn": 6.9,
+   "arrivingBurn": 7.439,
+   "total": 14.339,
+   "excessBoth": 19.183,
+   "simpleDays": 105,
+   "simpleExcessBoth": 17.144
+  },
+  {
+   "planet": "Venus",
+   "leave": "2028-01-13",
+   "arrive": "2028-07-26",
+   "days": 195,
+   "c3": 20.91,
+   "arrivalSpeed": 3.554,
+   "leavingBurn": 4.118,
+   "arrivingBurn": 3.569,
+   "total": 7.687,
+   "excessBoth": 8.126,
+   "simpleDays": 146,
+   "simpleExcessBoth": 5.202
+  },
+  {
+   "planet": "Mars",
+   "leave": "2028-11-23",
+   "arrive": "2029-09-19",
+   "days": 300,
+   "c3": 9.12,
+   "arrivalSpeed": 2.971,
+   "leavingBurn": 3.61,
+   "arrivingBurn": 2.253,
+   "total": 5.862,
+   "excessBoth": 5.99,
+   "simpleDays": 259,
+   "simpleExcessBoth": 5.594
+  },
+  {
+   "planet": "Jupiter",
+   "leave": "2027-12-03",
+   "arrive": "2031-06-04",
+   "days": 1280,
+   "c3": 79.37,
+   "arrivalSpeed": 5.964,
+   "leavingBurn": 6.372,
+   "arrivingBurn": 17.699,
+   "total": 24.071,
+   "excessBoth": 14.873,
+   "simpleDays": 998,
+   "simpleExcessBoth": 14.436
+  },
+  {
+   "planet": "Saturn",
+   "leave": "2027-07-07",
+   "arrive": "2034-04-27",
+   "days": 2486,
+   "c3": 107.53,
+   "arrivalSpeed": 6.031,
+   "leavingBurn": 7.338,
+   "arrivingBurn": 10.876,
+   "total": 18.214,
+   "excessBoth": 16.401,
+   "simpleDays": 2208,
+   "simpleExcessBoth": 15.731
+  },
+  {
+   "planet": "Uranus",
+   "leave": "2027-08-07",
+   "arrive": "2045-06-03",
+   "days": 6509,
+   "c3": 138,
+   "arrivalSpeed": 4.965,
+   "leavingBurn": 8.317,
+   "arrivingBurn": 6.775,
+   "total": 15.092,
+   "excessBoth": 16.713,
+   "simpleDays": 5857,
+   "simpleExcessBoth": 15.94
+  },
+  {
+   "planet": "Neptune",
+   "leave": "2027-06-01",
+   "arrive": "2049-10-08",
+   "days": 8165,
+   "c3": 161.13,
+   "arrivalSpeed": 4.571,
+   "leavingBurn": 9.022,
+   "arrivingBurn": 7.283,
+   "total": 16.306,
+   "excessBoth": 17.265,
+   "simpleDays": 11182,
+   "simpleExcessBoth": 15.707
+  }
+ ],
+ "roundTrip": {
+  "trips": 4974,
+  "worstMissKm": 1.214
+ },
+ "oppositions": [
+  {
+   "day": "2025-01-16",
+   "distance": 0.64
+  },
+  {
+   "day": "2027-02-19",
+   "distance": 0.68
+  },
+  {
+   "day": "2029-03-25",
+   "distance": 0.65
+  },
+  {
+   "day": "2031-05-04",
+   "distance": 0.56
+  },
+  {
+   "day": "2033-06-28",
+   "distance": 0.43
+  },
+  {
+   "day": "2035-09-15",
+   "distance": 0.38
+  }
+ ],
+ "missions": [
+  {
+   "name": "Mars Express",
+   "leave": "2003-06-02",
+   "arrive": "2003-12-25",
+   "days": 206,
+   "c3": 8.95,
+   "arrivalSpeed": 2.71,
+   "leavingBurn": 3.602,
+   "arrivingBurn": 2.12,
+   "total": 5.722,
+   "bestLeave": "2003-06-12",
+   "bestDays": 200,
+   "bestTotal": 5.717,
+   "daysApart": -10
+  },
+  {
+   "name": "Mars Reconnaissance Orbiter",
+   "leave": "2005-08-12",
+   "arrive": "2006-03-10",
+   "days": 210,
+   "c3": 16.34,
+   "arrivalSpeed": 2.838,
+   "leavingBurn": 3.924,
+   "arrivingBurn": 2.184,
+   "total": 6.108,
+   "bestLeave": "2005-08-22",
+   "bestDays": 220,
+   "bestTotal": 6.044,
+   "daysApart": -10
+  },
+  {
+   "name": "Curiosity",
+   "leave": "2011-11-26",
+   "arrive": "2012-08-06",
+   "days": 254,
+   "c3": 10.68,
+   "arrivalSpeed": 3.542,
+   "leavingBurn": 3.678,
+   "arrivingBurn": 2.573,
+   "total": 6.251,
+   "bestLeave": "2011-11-11",
+   "bestDays": 310,
+   "bestTotal": 5.726,
+   "daysApart": 15
+  },
+  {
+   "name": "MAVEN",
+   "leave": "2013-11-18",
+   "arrive": "2014-09-22",
+   "days": 308,
+   "c3": 12.21,
+   "arrivalSpeed": 3.187,
+   "leavingBurn": 3.745,
+   "arrivingBurn": 2.37,
+   "total": 6.115,
+   "bestLeave": "2013-12-03",
+   "bestDays": 290,
+   "bestTotal": 5.993,
+   "daysApart": -15
+  },
+  {
+   "name": "InSight",
+   "leave": "2018-05-05",
+   "arrive": "2018-11-26",
+   "days": 205,
+   "c3": 8.16,
+   "arrivalSpeed": 2.978,
+   "leavingBurn": 3.567,
+   "arrivingBurn": 2.257,
+   "total": 5.824,
+   "bestLeave": "2018-05-10",
+   "bestDays": 200,
+   "bestTotal": 5.807,
+   "daysApart": -5
+  },
+  {
+   "name": "Perseverance",
+   "leave": "2020-07-30",
+   "arrive": "2021-02-18",
+   "days": 203,
+   "c3": 14.39,
+   "arrivalSpeed": 2.56,
+   "leavingBurn": 3.84,
+   "arrivingBurn": 2.048,
+   "total": 5.888,
+   "bestLeave": "2020-07-25",
+   "bestDays": 210,
+   "bestTotal": 5.886,
+   "daysApart": 5
+  }
+ ]
+}

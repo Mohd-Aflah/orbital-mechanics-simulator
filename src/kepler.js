@@ -108,6 +108,20 @@ export function planetState(planet, date) {
   const r = Math.hypot(...pos);
   return { el, pos, r, speed: visViva(r, el.a) };
 }
+/** Velocity of a planet in AU per day, in the same directions as its position. */
+export function planetVelocity(planet, date) {
+  const { a, e, i, node, peri, M } = elementsAt(planet, date),
+    E = eccentricAnomaly(M, e),
+    speed = Math.sqrt(GM_SUN / a) / (1 - e * Math.cos(E)),
+    x = -speed * Math.sin(E),
+    y = speed * Math.sqrt(1 - e * e) * Math.cos(E);
+  const [cw, sw, cn, sn, ci, si] = [peri, node, i].flatMap((v) => [Math.cos(v), Math.sin(v)]);
+  return [
+    (cw * cn - sw * sn * ci) * x + (-sw * cn - cw * sn * ci) * y,
+    (cw * sn + sw * cn * ci) * x + (-sw * sn + cw * cn * ci) * y,
+    sw * si * x + cw * si * y,
+  ];
+}
 export const auPerDayToKmS = (v) => (v * AU_KM) / DAY_S;
 /** Orbital speed in km/s at distance r on an orbit with semi-major axis a. */
 export const visViva = (r, a) => auPerDayToKmS(Math.sqrt(GM_SUN * (2 / r - 1 / a)));

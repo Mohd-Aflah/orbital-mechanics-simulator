@@ -2,46 +2,178 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Orbital Mechanics Simulator by Mohammed Aflah</title>
-    <meta name="description" content="See where the planets are on any date and plan a transfer between them." />
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%23e0a100'/><ellipse cx='16' cy='16' rx='15' ry='8' fill='none' stroke='%2317315c' stroke-width='2'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>Orbital Mechanics Simulator</title>
+<meta name="description" content="See where the planets really are on any day, plan trips between them on their real orbits, find what is in the sky and try out orbits around any planet.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://orbits.aflah.xyz/">
+<meta property="og:title" content="Orbital Mechanics Simulator"><meta property="og:description" content="See where the planets really are on any day, plan trips between them on their real orbits, find what is in the sky and try out orbits around any planet."><meta property="og:image" content="https://orbits.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:240}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<link rel="stylesheet" href="./kit/look.css">
+<script src="./kit/kit.js" data-first="dark" data-views="map trips from-earth lab"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="src/style.css" />
     <script type="importmap">
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
   </head>
-  <body>
-    <canvas id="sky" aria-label="3D map of the solar system. Drag to turn, scroll to zoom."></canvas>
-    <div id="names" aria-hidden="true"></div>
-    <header>
-      <h1>Where the planets are</h1>
-      <p id="date"></p>
-    </header>
-    <aside>
-      <section>
-        <h2 id="pname">Earth</h2>
-        <dl id="facts"></dl>
-      </section>
-      <section>
-        <h2>Plan a transfer</h2>
-        <div class="row">
-          <label>From<select id="from"></select></label><label>To<select id="to"></select></label>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Orbital Mechanics Simulator</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Orbital Mechanics Simulator</a>
+  <nav aria-label="Main">
+    <div><p>Explore</p><a href="./#map" data-for="map"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M245.11,60.68c-7.65-13.19-27.84-16.16-58.5-8.66A95.93,95.93,0,0,0,32,128a98,98,0,0,0,.78,12.31C5.09,169,5.49,186,10.9,195.32,16,204.16,26.64,208,40.64,208a124.11,124.11,0,0,0,28.79-4A95.93,95.93,0,0,0,224,128a97.08,97.08,0,0,0-.77-12.25c12.5-13,20.82-25.35,23.65-35.92C248.83,72.51,248.24,66.07,245.11,60.68ZM128,48a80.11,80.11,0,0,1,78,62.2c-17.06,16.06-40.15,32.53-62.07,45.13C116.38,171.14,92.48,181,73.42,186.4A79.94,79.94,0,0,1,128,48ZM24.74,187.29c-1.46-2.51-.65-7.24,2.22-13a79.05,79.05,0,0,1,10.29-15.05,96,96,0,0,0,18,31.32C38,193.46,27.24,191.61,24.74,187.29ZM128,208a79.45,79.45,0,0,1-38.56-9.94,370,370,0,0,0,62.43-28.86c21.58-12.39,40.68-25.82,56.07-39.08A80.07,80.07,0,0,1,128,208ZM231.42,75.69c-1.7,6.31-6.19,13.53-12.63,21.13a95.69,95.69,0,0,0-18-31.35c14.21-2.35,27.37-2.17,30.5,3.24C232.19,70.28,232.24,72.63,231.42,75.69Z"/></svg> Solar system</a><a href="./#trips" data-for="trips"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M152,224a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,224ZM128,112a12,12,0,1,0-12-12A12,12,0,0,0,128,112Zm95.62,43.83-12.36,55.63a16,16,0,0,1-25.51,9.11L158.51,200h-61L70.25,220.57a16,16,0,0,1-25.51-9.11L32.38,155.83a16.09,16.09,0,0,1,3.32-13.71l28.56-34.26a123.07,123.07,0,0,1,8.57-36.67c12.9-32.34,36-52.63,45.37-59.85a16,16,0,0,1,19.6,0c9.34,7.22,32.47,27.51,45.37,59.85a123.07,123.07,0,0,1,8.57,36.67l28.56,34.26A16.09,16.09,0,0,1,223.62,155.83ZM99.43,184h57.14c21.12-37.54,25.07-73.48,11.74-106.88C156.55,47.64,134.49,29,128,24c-6.51,5-28.57,23.64-40.33,53.12C74.36,110.52,78.31,146.46,99.43,184Zm-15,5.85Q68.28,160.5,64.83,132.16L48,152.36,60.36,208l.18-.13ZM208,152.36l-16.83-20.2q-3.42,28.28-19.56,57.69l23.85,18,.18.13Z"/></svg> Plan a trip</a><a href="./#from-earth" data-for="from-earth"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg> Seen from Earth</a><a href="./#lab" data-for="lab"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg> Orbit lab</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/orbital-mechanics-simulator"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Planet data: NASA JPL. For learning, not for flying a mission.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="map" class="stack">
+        <header class="head">
+          <h1 id="date">Solar system</h1>
+          <p>The planets where they really are, on any day from 1800 to 2050.</p>
+        </header>
+        <div class="bench">
+          <div class="stack">
+            <div id="stage">
+              <canvas id="sky" tabindex="0" aria-label="The solar system in 3D. Drag or use the arrow keys to turn it, plus and minus to zoom, and press a planet to choose it."></canvas>
+              <div id="names" aria-hidden="true"></div>
+              <p id="flat" hidden>This browser cannot draw in 3D. The dates, distances, trips and events still work.</p>
+            </div>
+            <div class="row controls">
+              <button type="button" class="main" id="play">Pause</button>
+              <button type="button" id="now">Today</button>
+              <label class="inline">Day<input id="pick" type="date" min="1800-01-01" max="2050-12-31" /></label>
+              <label class="slide"><span>Speed: <output id="rate"></output></span><input id="speed" type="range" min="0" max="100" value="45" /></label>
+            </div>
+          </div>
+          <div class="stack">
+            <section class="panel stack">
+              <label>Planet<select id="planet"></select></label>
+              <dl class="pairs" id="facts"></dl>
+            </section>
+            <section class="panel stack" id="trip" hidden>
+              <h2 id="trip-name"></h2>
+              <p id="trip-now"></p>
+              <div class="row"><button type="button" class="main" id="launch">Fly again</button><button type="button" id="drop">Remove</button></div>
+            </section>
+            <section class="panel stack">
+              <h2>Picture</h2>
+              <label class="tick"><input id="true" type="checkbox" />True distances</label>
+              <label class="tick"><input id="follow" type="checkbox" />Follow the planet</label>
+              <div class="row"><button type="button" id="above">From above</button><button type="button" id="home">Reset</button><button type="button" id="shot">Save picture</button></div>
+              <p class="quiet small">Distances are drawn closer together unless you ask for true ones. Planets are always drawn far too large.</p>
+            </section>
+          </div>
         </div>
-        <dl id="plan"></dl>
-        <button id="go">Go to launch date</button>
       </section>
-    </aside>
-    <footer>
-      <button id="play">Pause</button><label>Speed<input id="speed" type="range" min="0" max="100" value="45" /></label
-      ><output id="rate"></output><label>Date<input id="pick" type="date" min="1800-01-01" max="2050-12-31" /></label
-      ><button id="now">Today</button><label class="chk"><input id="true" type="checkbox" />True distances</label>
-      <a id="mark" href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a>
-    </footer>
-    <script type="module" src="src/main.js"></script>
+
+      <section data-view="trips" class="stack">
+        <header class="head">
+          <h1>Plan a trip</h1>
+          <p>Each place in the plot is one trip: a day of leaving and a time on the way. The colour is what it costs. Press one to see it, then fly it on the map.</p>
+        </header>
+        <section class="panel">
+          <div class="fields">
+            <label>From<select id="from"></select></label>
+            <button type="button" id="swap">Swap</button>
+            <label>To<select id="to"></select></label>
+            <label>Not before<input type="date" id="start" min="1800-01-01" max="2050-12-31" /></label>
+            <label>Colour shows<select id="cost"></select></label>
+            <label>Parking orbit, km high<input type="number" id="height" min="100" max="100000" value="300" /></label>
+          </div>
+        </section>
+        <div class="bench">
+          <section class="panel stack">
+            <p id="plan-told" role="status"></p>
+            <canvas id="plot" tabindex="0" aria-label="Cost of each trip by day of leaving and time on the way. Use the arrow keys to move the chosen trip."></canvas>
+            <div id="scale" aria-label="What the colours mean"></div>
+            <p id="hover" class="quiet small"></p>
+          </section>
+          <section class="panel stack" id="chosen" hidden>
+            <h2 id="chosen-name"></h2>
+            <dl class="pairs" id="trip-facts"></dl>
+            <div class="row"><button type="button" class="main" id="fly">Fly it on the map</button><button type="button" id="best">Show the cheapest</button><button type="button" id="trips-csv">Save all as CSV</button></div>
+            <p class="quiet small" id="easy"></p>
+          </section>
+        </div>
+      </section>
+
+      <section data-view="from-earth" class="stack">
+        <header class="head">
+          <h1>Seen from Earth</h1>
+          <p>Which planets stand in the evening or morning sky, and what happens in a year.</p>
+        </header>
+        <section class="panel stack">
+          <div class="row"><label class="inline">Day<input type="date" id="sky-day" min="1800-01-01" max="2050-12-31" /></label></div>
+          <div class="scroll"><svg id="strip" role="img" aria-label="Angle of each planet from the Sun. The table below has the numbers."></svg></div>
+          <div class="scroll">
+            <table>
+              <thead><tr><th scope="col">Planet</th><th scope="col">Look for it</th><th scope="col" class="num">Angle from the Sun</th><th scope="col" class="num">Distance</th><th scope="col" class="num">Light takes</th></tr></thead>
+              <tbody id="seen"></tbody>
+            </table>
+          </div>
+          <p class="quiet small">Uranus and Neptune need binoculars or a telescope. Never look at the Sun through either.</p>
+        </section>
+        <section class="panel stack">
+          <h2>Events</h2>
+          <div class="row">
+            <label class="inline">Year<input type="number" id="year" min="1801" max="2049" /></label>
+            <label class="inline">Planet<select id="only"></select></label>
+            <button type="button" id="ics">Save as calendar file</button>
+          </div>
+          <p class="quiet" id="events-told" role="status"></p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th scope="col">Day</th><th scope="col">Planet</th><th scope="col">Event</th><th scope="col">Details</th></tr></thead>
+              <tbody id="events-list"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section data-view="lab" class="stack">
+        <header class="head">
+          <h1>Orbit lab</h1>
+          <p>Choose how close and how far an orbit goes. A spacecraft is fast when it is low and slow when it is high.</p>
+        </header>
+        <div class="row" id="presets" role="group" aria-label="Known orbits"></div>
+        <div class="bench">
+          <section class="panel stack">
+            <svg id="orbit-map" role="img" aria-label="The orbit around the planet, with slices of equal time"></svg>
+            <div class="row"><button type="button" class="main" id="orbit-play">Pause</button><span id="craft-now"></span></div>
+            <p class="quiet small">Planet and orbit have the same scale. The dots are equal times apart, and all slices have the same area: that is Kepler's second law.</p>
+          </section>
+          <div class="stack">
+            <section class="panel stack">
+              <label>Around<select id="body"></select></label>
+              <label>Closest height, km<input type="number" id="low" min="0" value="500" /></label>
+              <label>Farthest height, km<input type="number" id="high" min="0" value="39900" /></label>
+              <p id="lab-told" role="status" class="status bad"></p>
+              <dl class="pairs" id="orbit-facts"></dl>
+            </section>
+            <section class="panel stack">
+              <h2>Change the height</h2>
+              <label>New round orbit, km high<input type="number" id="goal" min="0" value="35786" /></label>
+              <p id="raise"></p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="src/map-view.js"></script>
+    <script type="module" src="src/plan-view.js"></script>
+    <script type="module" src="src/earth-view.js"></script>
+    <script type="module" src="src/lab-view.js"></script>
   </body>
 </html>

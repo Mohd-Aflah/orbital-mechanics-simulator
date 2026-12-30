@@ -1,0 +1,191 @@
+{
+  "name": "Orbital Mechanics Simulator",
+  "description": "See where the planets really are on any day, plan trips between them on their real orbits, find what is in the sky and try out orbits around any planet.",
+  "url": "https://orbits.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/orbital-mechanics-simulator",
+  "hue": 240,
+  "theme": "dark",
+  "note": "Planet data: NASA JPL. For learning, not for flying a mission.",
+  "packages": ".",
+  "out": ".",
+  "index": "index.html",
+  "nav": [
+    {
+      "name": "Explore",
+      "items": [
+        {
+          "label": "Solar system",
+          "icon": "planet",
+          "view": "map"
+        },
+        {
+          "label": "Plan a trip",
+          "icon": "rocket",
+          "view": "trips"
+        },
+        {
+          "label": "Seen from Earth",
+          "icon": "eye",
+          "view": "from-earth"
+        },
+        {
+          "label": "Orbit lab",
+          "icon": "globe",
+          "view": "lab"
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "slug": "overview",
+      "title": "Overview",
+      "lead": "What you can do here and how it works.",
+      "parts": [
+        [
+          "README.md",
+          null
+        ],
+        [
+          "README.md",
+          "Features"
+        ],
+        [
+          "README.md",
+          "What was measured"
+        ],
+        [
+          "README.md",
+          "How it works"
+        ]
+      ]
+    },
+    {
+      "slug": "guide",
+      "title": "Using it",
+      "lead": "The four pages, what they show and how to control them.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "The map"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Planning a trip"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Seen from Earth"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "The orbit lab"
+        ]
+      ]
+    },
+    {
+      "slug": "physics",
+      "title": "The physics",
+      "lead": "The formulas behind every number, as the code uses them.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "The physics"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Constants"
+        ]
+      ]
+    },
+    {
+      "slug": "paper",
+      "title": "Research paper",
+      "lead": "A small Lambert solver, checked against six Mars missions.",
+      "parts": [
+        [
+          "docs/PAPER.md",
+          null
+        ],
+        [
+          "docs/PAPER.md",
+          "Abstract"
+        ],
+        [
+          "docs/PAPER.md",
+          "Introduction"
+        ],
+        [
+          "docs/PAPER.md",
+          "Method"
+        ],
+        [
+          "docs/PAPER.md",
+          "Experiments"
+        ],
+        [
+          "docs/PAPER.md",
+          "Results"
+        ],
+        [
+          "docs/PAPER.md",
+          "Discussion"
+        ],
+        [
+          "docs/PAPER.md",
+          "Limits"
+        ],
+        [
+          "docs/PAPER.md",
+          "Reproducing this work"
+        ],
+        [
+          "docs/PAPER.md",
+          "References"
+        ]
+      ]
+    },
+    {
+      "slug": "code",
+      "title": "Run it and use the code",
+      "lead": "Start it on your computer, test it and use the functions in your own program.",
+      "parts": [
+        [
+          "README.md",
+          "Run it"
+        ],
+        [
+          "README.md",
+          "Test it"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Files"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Main functions"
+        ]
+      ]
+    },
+    {
+      "slug": "limits",
+      "title": "Limits",
+      "lead": "How exact it is, and what it leaves out.",
+      "parts": [
+        [
+          "README.md",
+          "Limits"
+        ],
+        [
+          "README.md",
+          "Credits"
+        ],
+        [
+          "README.md",
+          "Licence and copyright"
+        ]
+      ]
+    }
+  ]
+}
