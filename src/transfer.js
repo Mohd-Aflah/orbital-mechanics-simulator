@@ -35,7 +35,7 @@ function stumpff(z) {
 /**
  * Lambert's problem: the orbit from point r1 to point r2 in the time dt, less than once around.
  * Universal variables, solved by halving. Returns both velocities, or null when there is no single answer,
- * which is so when the points lie exactly opposite each other.
+ * which is so when the points lie exactly opposite each other, or in one line on the same side of the Sun.
  */
 export function lambert(r1, r2, dt, gm = GM_SUN, forward = true) {
   const a = size(r1),
@@ -44,7 +44,7 @@ export function lambert(r1, r2, dt, gm = GM_SUN, forward = true) {
   let angle = Math.acos(Math.max(-1, Math.min(1, dot(r1, r2) / a / b)));
   if (up < 0 === forward) angle = 2 * Math.PI - angle;
   const A = Math.sin(angle) * Math.sqrt((a * b) / (1 - Math.cos(angle)));
-  if (Math.abs(A) < 1e-9 * a || !(dt > 0)) return null;
+  if (!(Math.abs(A) >= 1e-9 * a) || !(dt > 0)) return null; // A is not a number when both points lie in one direction
   const y = (z) => {
       const [C, D] = stumpff(z);
       return a + b + (A * (z * D - 1)) / Math.sqrt(C);

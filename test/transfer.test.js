@@ -53,3 +53,9 @@ test('trips outside the years of the elements are refused', () => {
   assert.equal(trip(earth, mars, Date.parse('2050-10-01'), Date.parse('2051-05-01')), null);
   assert.equal(trip(earth, earth, 0, DAY), null);
 });
+test('the solver gives nothing, not a broken answer, when no single orbit joins the points', () => {
+  assert.equal(lambert([1, 0, 0], [-1.5, 0, 0], 100), null); // opposite each other
+  assert.equal(lambert([1, 0, 0], [2, 0, 0], 100), null); // in one line on the same side of the Sun
+  assert.equal(lambert([1, 0, 0], [1, 0, 0], 100), null); // the same point
+  assert.equal(lambert([1, 0, 0], [0, 1.5, 0], 0), null); // no time
+});
