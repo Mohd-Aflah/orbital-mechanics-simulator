@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calendar, eventsIn, fromEarth, whenToLook } from '../src/events.js';
 import { PLANETS } from '../src/kepler.js';
-import { orbit, placeAt, raise } from '../src/orbit.js';
+import { orbit, placeAt, raise, span } from '../src/orbit.js';
+import { burn } from '../src/transfer.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`),
   days = (year, planet, kind) => eventsIn(year).filter((e) => e.planet === planet && e.kind === kind).map((e) => e.time),
   within = (time, date) => near(time / 864e5, Date.parse(date) / 864e5, 1.5);
@@ -54,4 +55,59 @@ test('raising an orbit to geostationary height takes the textbook 3.9 km/s', () 
   const { first, second, time } = raise('Earth', 300, 35786);
   near(first + second, 3.89, 0.02);
   near(time / 3600, 5.27, 0.03);
+});
+test('Venus and Mercury cross the face of the Sun at the times of their real transits', () => {
+  // Least distance from the middle of the Sun, in arc seconds: 554 on 6 June 2012 and 76 on 11 November 2019 (NASA transit tables)
+  near(fromEarth(PLANETS[1], Date.parse('2012-06-06T01:30Z')).angle * 3600, 554, 20);
+  near(fromEarth(PLANETS[0], Date.parse('2019-11-11T15:20Z')).angle * 3600, 76, 20);
+  const event = eventsIn(2012).find((e) => e.planet === 'Venus' && e.kind === 'Passes the Sun');
+  within(event.time, '2012-06-06');
+  assert.match(event.text, /^In front of the Sun/);
+});
+test('Mars came within 0.373 AU of Earth on 27 August 2003', () => {
+  near(fromEarth(PLANETS[3], Date.parse('2003-08-27T09:51Z')).distance, 0.3727, 0.0005);
+});
+test('Mercury stands farthest from the Sun on the days and at the angles an almanac gives for 2025', () => {
+  const found = eventsIn(2025).filter((e) => e.planet === 'Mercury' && e.kind.startsWith('Farthest'));
+  assert.deepEqual(
+    found.map((e) => `${new Date(e.time).toISOString().slice(5, 10)} ${e.text}`),
+    [
+      '03-08 18° away, in the evening',
+      '04-21 27° away, in the morning',
+      '07-04 26° away, in the evening',
+      '08-19 19° away, in the morning',
+      '10-29 24° away, in the evening',
+      '12-07 21° away, in the morning',
+    ],
+  );
+});
+test('Venus is an evening star, a morning star or lost in the light at the right times', () => {
+  const look = (day) => whenToLook(fromEarth(PLANETS[1], Date.parse(day)));
+  assert.equal(look('2025-01-10'), 'Evening');
+  assert.equal(look('2025-06-01'), 'Morning');
+  assert.equal(look('2026-01-06'), 'Too close to the Sun'); // behind the Sun on this day
+  assert.equal(eventsIn(2026).find((e) => e.planet === 'Venus' && e.kind === 'Passes the Sun').text, 'Behind the Sun, not visible');
+});
+test('a calendar entry lasts one whole day, marks its commas and has a name of its own', () => {
+  const text = calendar([{ time: Date.UTC(2026, 11, 31, 20), planet: 'Venus', kind: 'Passes the Sun', text: 'Behind the Sun, not visible' }]);
+  assert.ok(text.includes('DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101\r\n'));
+  assert.ok(text.includes('DESCRIPTION:Behind the Sun\\, not visible\r\n'));
+  const ids = calendar(eventsIn(2025)).match(/^UID:.*$/gm);
+  assert.equal(new Set(ids).size, ids.length);
+});
+test('escaping from a round orbit takes 41 percent more speed, as the trip planner says too', () => {
+  const o = orbit('Earth', 300, 300);
+  near(o.escape / o.fastest, Math.SQRT2 - 1, 1e-12);
+  near(o.escape, burn('Earth', 300, 0), 1e-12);
+});
+test('the long oval orbit of the lab takes half a day, with its ends at the heights given in either order', () => {
+  const o = orbit('Earth', 39900, 500);
+  near(o.period / 3600, 11.97, 0.02);
+  near(Math.hypot(...placeAt(o, 0)), 6378.14 + 500, 1e-6);
+  near(Math.hypot(...placeAt(o, 0.5)), 6378.14 + 39900, 1e-6);
+});
+test('times are written in minutes, hours or days', () => {
+  assert.equal(span(5400), '90.0 minutes');
+  assert.equal(span(86164), '23.93 hours');
+  assert.equal(span(27.32 * 86400), '27.3 days');
 });

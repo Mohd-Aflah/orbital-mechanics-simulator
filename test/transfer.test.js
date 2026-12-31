@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PLANETS, auPerDayToKmS, hohmann, planetState, planetVelocity } from '../src/kepler.js';
+import { GM_SUN, PLANETS, auPerDayToKmS, hohmann, periodDays, planetState, planetVelocity } from '../src/kepler.js';
 import { bestTrip, burn, cellTimes, frame, grid, lambert, propagate, refine, trip } from '../src/transfer.js';
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`),
   [, venus, earth, mars, jupiter] = PLANETS,
@@ -58,4 +58,36 @@ test('the solver gives nothing, not a broken answer, when no single orbit joins 
   assert.equal(lambert([1, 0, 0], [2, 0, 0], 100), null); // in one line on the same side of the Sun
   assert.equal(lambert([1, 0, 0], [1, 0, 0], 100), null); // the same point
   assert.equal(lambert([1, 0, 0], [0, 1.5, 0], 0), null); // no time
+});
+test('the solver also finds the long way round and the way against the planets', () => {
+  const r1 = [1, 0.1, 0.02];
+  for (const r2 of [[-0.5, 1.4, 0.1], [0.3, -1.5, -0.05]])
+    for (const forward of [true, false]) {
+      const { v1 } = lambert(r1, r2, 300, GM_SUN, forward);
+      propagate(r1, v1, 300).forEach((v, i) => near(v, r2[i], 1e-9));
+      assert.equal(r1[0] * v1[1] - r1[1] * v1[0] > 0, forward); // the way it goes round the Sun
+    }
+});
+test('a craft is flown to where the formulas of a circle, an ellipse and a hyperbola put it', () => {
+  const fly = (r, v, days, goal) => propagate([r, 0, 0], [0, v, 0], days).forEach((x, i) => near(x, goal[i], 1e-9));
+  fly(1, Math.sqrt(GM_SUN), periodDays(1) / 4, [0, 1, 0]); // a quarter of a round orbit
+  fly(1, Math.sqrt(GM_SUN), periodDays(1) * 2.5, [-1, 0, 0]); // more than once around
+  // Half an oval orbit, from its closest to its farthest point
+  const a = 1.5, e = 0.4;
+  fly(a * (1 - e), Math.sqrt(GM_SUN * (2 / (a * (1 - e)) - 1 / a)), periodDays(a) / 2, [-a * (1 + e), 0, 0]);
+  // Too fast to stay: on a hyperbola the time since the closest point is sqrt(a^3 / GM) (e sinh F - F)
+  const E = 1.5, F = 1.5, days = (E * Math.sinh(F) - F) / Math.sqrt(GM_SUN);
+  fly(E - 1, Math.sqrt(GM_SUN * (2 / (E - 1) + 1)), days, [E - Math.cosh(F), Math.sqrt(E * E - 1) * Math.sinh(F), 0]);
+  fly(1, Math.sqrt(GM_SUN), 0, [1, 0, 0]); // no time, no move
+});
+test('the cheapest trip never leaves before the first day asked for', () => {
+  const start = Date.parse('2026-11-05'); // the cheapest day of this window, 31 October, has just passed
+  assert.ok(bestTrip(earth, mars, start).leave >= start);
+});
+test('asking for the least launch energy gives a trip with less of it', () => {
+  const start = Date.parse('2026-01-01');
+  assert.ok(bestTrip(earth, mars, start, 'c3').c3 < bestTrip(earth, mars, start).c3);
+});
+test('no trip to Neptune is offered when it would arrive after the planet data end', () => {
+  assert.equal(bestTrip(earth, PLANETS[7], Date.parse('2045-01-01')), null);
 });

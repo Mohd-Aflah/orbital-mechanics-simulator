@@ -41,3 +41,15 @@ test('Launch window has the required geometry', () => {
   const w = nextWindow(earth, mars, new Date('2026-01-01'));
   assert.ok(w > new Date('2026-08-01') && w < new Date('2027-01-31'), String(w));
 });
+test('Kepler equation holds for almost straight orbits and for angles of many rounds', () => {
+  for (const e of [0.857, 0.99, 0.999999])
+    for (const M of [0, 1e-9, 1e-4, -1e-4, 0.01, 3.14, -3.14, 7, -100]) {
+      const E = eccentricAnomaly(M, e),
+        miss = E - e * Math.sin(E) - M;
+      near(Math.atan2(Math.sin(miss), Math.cos(miss)), 0, 1e-12);
+    }
+});
+test('at the March equinox of 2000 Earth stands half a round from the zero of longitude', () => {
+  const [x, y] = planetState(earth, new Date('2000-03-20T07:35Z')).pos;
+  near(((Math.atan2(y, x) * 180) / Math.PI + 360) % 360, 180, 0.02);
+});
